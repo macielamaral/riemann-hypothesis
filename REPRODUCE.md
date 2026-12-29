@@ -50,12 +50,14 @@ The reference is [Field Note 004, Theorem 2](https://doi.org/10.65323/gf-lab.202
 
 ## How to read the provenance manifest
 
-Each row identifies a selected source document. The first column is the timeline key. The original Git commit, author date and commit date refer to the source collection. Those fields are blank for the standalone publisher download. Dates include their original offsets. SHA-256 covers the exact document bytes, without normalizing whitespace or line endings. A related DOI locates a later or associated publication and implies no equality of versions.
+Each row identifies a selected source document. The first column is the timeline key. The original Git commit, author date and commit date refer to the source collection. Those fields are blank for the standalone publisher download, private correspondence and its separately listed image attachment. Dates include their original offsets. SHA-256 covers the exact document bytes, without normalizing whitespace or line endings. A related DOI locates a later or associated publication and implies no equality of versions.
 
 | Collection | What a reader can check |
 |---|---|
 | archive | The author holds the originals. Holders of a particular copy can compare it with its fingerprint using `python3 check.py --compare RECORD FILE`. The private history is not part of this repository. |
 | essay | The public [essay](https://marcelomacielamaral.com/2026/11/23/riemann-hypothesis-fibonacci-prime-power-ramps/index.html) is rendered from a source document. The fingerprint covers the archived source, not the HTML. |
+| correspondence | The five `mail-YYYY-MM-DD` records cover exported messages exactly as saved, in Pacific date order. Line-ending changes or forwarding can change a message digest. |
+| attachment | The April messages share a PNG. The three later messages each contain the same two PDFs, recorded once under `draft-A` and `draft-B`. Compare decoded attachment bytes. See the [timeline](TIMELINE.md) for the mapping. |
 | publisher | The exact downloaded Field Note 004 PDF. The `rank` row refers to a different research edition. |
 | lean | The public, pinned `Solution.lean` file. |
 

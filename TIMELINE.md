@@ -2,26 +2,50 @@
 
 [Overview](README.md) · [Evidence and verification](REPRODUCE.md)
 
-Local work follows Los Angeles time. Papers use their issued dates. The short IDs identify selected surviving records. For each result the chronology gives the earliest supporting version I located, with later drafts and archived copies identified separately. These records do not establish priority over other researchers. Full source IDs, original timestamps and SHA-256 document digests appear in [PROVENANCE.csv](PROVENANCE.csv). A dash marks a date supported here by the author's account alone.
+Local work follows Los Angeles time. Papers use their issued dates. The short IDs identify selected surviving records. For each result the chronology gives the earliest supporting version I located, with later drafts and archived copies identified separately. These records do not establish priority over other researchers. Full source IDs, original timestamps and SHA-256 document digests appear in [PROVENANCE.csv](PROVENANCE.csv).
 
 ## 1 · Original Fibonacci research
 
 Marcelo Maciel Amaral directed the research with AI assistance. Early work explored several possible routes. The conductor-five criterion took shape later.
 
+Private correspondence is retained in the author's evidence archive and is not reproduced here. Manuscript development dates are distinguished from public release dates.
+
 | Date | Milestone and status | Record |
 |---|---|---|
-| April 7 | I told colleagues I was setting up a local AI-assisted effort to investigate RH. A statement of intent. | — |
+| April 7 | I told colleagues I was setting up a local AI-assisted effort to investigate RH. A statement of intent. | Dated sent correspondence; private archive |
 | April 9 | I opened the research repository. That evening it held a finite model-set implementation and exact Fibonacci word and pair counts. | `434d9fc` launch · `bccbb37` model, substitution |
 | April 15–17 | A working note identified a limitation of a proposed lattice construction. On April 17 I reported obstacles and promising partial results, with RH still open. | `9108376` scope · April 17 is correspondence |
 | April 22 | A uniform shell bound on fixed compact interior windows. Rigorous statement in [Fibonacci partitions](https://doi.org/10.5281/zenodo.24457170), Theorem 5.11. | `f241986` windows |
 | April 28 | A bound of $1+4F_k\sigma$ on the number of interval atoms. See [the proof](RESULTS.md) and Theorem 8.3 of the same preprint. | `aaf3228` atoms |
 | May 20–31 | Early versions of two manuscripts on Fibonacci partitions and Fisher–Rao geometry, later referred to as A and B. | `a5a9d76` B-first · `8075ade` A-first · `263fec3` draft-A, draft-B |
-| June 2 and 17 | I circulated two manuscripts privately. The May 31 fingerprints identify the archived drafts. They are separate from the eventual publication. | — |
+| June 2 and 17 | I circulated two manuscripts privately. Both PDF attachments in each message match the May 31 drafts byte for byte. | Dated sent correspondence with manuscript attachments; private archive |
 | June 24 | A third manuscript and revised copies of A and B were archived. I circulated all three that day. | `a955edf` C-first · `ed3bf01` revision-A, revision-B, revision-C |
 | June 24–27 | A research note and a separate derivation examined a limitation of fixed finite-rank frequency models. Historical milestone only. | `3b3c09b` frequency-note · `b8b58c1` frequency-check |
 | July 2–3 | Exponential scaling of the zeta Gibbs law and its correction term. The first result was recorded at 23:42 Pacific, already July 3 UTC. See [Gibbs scaling](https://doi.org/10.5281/zenodo.24457284), Theorems 2.3 and 4.1. | `bbc5bc9` scaling · `bf1fb94` correction |
-| September 1 | I recirculated the two early Fibonacci manuscripts and described the missing link to RH. | — |
+| September 1 | I recirculated the same two May 31 PDFs and described the missing link to RH. | Dated sent correspondence with manuscript attachments; private archive |
 | September 14 and October 7 | Local degree-two and degree-five Tate calculations. These records concern local geometry. They establish no global prime estimate. | `eb8a915` degree-two · `b75b1c0` degree-five |
+
+<details>
+
+<summary>SHA-256 fingerprints of the correspondence and attachments</summary>
+
+The five message digests below cover the original exported email files, including headers and attachments. Each attachment digest covers the decoded file bytes. The PDF digests match the May 31 versions in the [manifest](PROVENANCE.csv). Matching hashes identify copies. The dates rely on the retained correspondence.
+
+| Date (2026, Pacific) | Message SHA-256 | Attachments |
+|---|---|---|
+| April 7 | `15a48c9eccc97fd2a472384debcd2bcd13a7be482f77a89d83afff193b227e81` | April-PNG |
+| April 9 | `3aff7ed3247ac356d7e57efda58c5b8dc2cfaa85e39cd0fb920fb444f33cb9ed` | April-PNG |
+| June 2 | `e5f6f54dabe40eb0dc8eed1c509b02d6e5442ab23dad54d2c21466a2703000a2` | draft-A, draft-B |
+| June 17 | `2b9a9c9ee222e15cbf9cebbf035d8902387fcb9b39477d1334cc3c33edfb4ff0` | draft-A, draft-B |
+| September 1 | `0bde411ae46965bc5c8525eb4ea63126322de1a5bee6909b675baa662a9634ff` | draft-A, draft-B |
+
+| Attachment | SHA-256 |
+|---|---|
+| draft-A | `b9fb4d42a2ab6145fca3b9a9745088469b39b8e512ff35fe2828f587aa11e172` |
+| draft-B | `38e97c42062d4b0bbe1edb0727838959b02279c2f521b59fdcc8e5c700962899` |
+| April-PNG | `eb50994dbc13a3549d0172c0fc34ecb366d554530d112786de6ff15c73a5b45c` |
+
+</details>
 
 ## 2 · Checking other work
 
