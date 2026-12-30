@@ -1,4 +1,4 @@
-# Four mathematical snapshots
+# Five mathematical snapshots
 
 [Chronology](TIMELINE.md) · [Reproduce the checks](REPRODUCE.md)
 
@@ -48,7 +48,7 @@ For $m=10$ the first eight new residues occur at $2,3,4,5,7,8,9,11$. Samples thr
 
 [Field Note 004, Theorem 2](https://doi.org/10.65323/gf-lab.2026.004) · [Formal statement and checks](https://github.com/macielamaral/fibonacci-rh-formalizations/tree/19716d8ac4ec7ce576efa597662dca7d47c92914/prime-power-sampling)
 
-## The estimate still needed
+## The joint prime-counting criterion
 
 **Rigorous criterion, as stated in the joint preprint.** In [Field Note 005, principal theorem and Corollary 10.2](https://www.gaugefreedom.com/wp-content/uploads/2026/11/Fibonacci-annulus-Gauge-Freedom-Field-Notes-005.pdf) Amaral and Rios use distinct primes and the following tent, with $[t]_+=\max(t,0)$.
 
@@ -67,3 +67,25 @@ The paired critical-line assertion for $\zeta(s)$ and $L(s,\chi_5)$ is equivalen
 ```
 
 The same window has to work for every block. **Open in this approach.** We can recover a weight from samples and identify the sign at an individual prime. We still need an independent arithmetic argument controlling how often the weighted count falls short and by how much.
+
+## 5 · An integer test for two critical lines
+
+**Rigorous equivalence in [Field Note 008, Theorem 2](https://www.gaugefreedom.com/wp-content/uploads/2026/12/conductor-five-integer.pdf#page=2).** There are two uses of squares. The start $k$ must be a perfect square. The run it selects consists of the $k$ squares from $k^2$ through $(2k-1)^2$.
+
+[Section 2](https://www.gaugefreedom.com/wp-content/uploads/2026/12/conductor-five-integer.pdf#page=3) constructs a positive integer $J_k$ from gcds of products after deletions and an lcm correction. Each layer $p^a$ receives weight $7+\chi_5(p)^a$. In particular, the weight at every power of 5 is seven. Put
+
+```math
+M_k=\sum_{n=k}^{2k-1}n^2=\frac{k(2k-1)(7k-1)}{6}.
+```
+
+The critical-line assertions for $\zeta(s)$ and $L(s,\chi_5)$ hold together if and only if, for arbitrarily large integers $L$, the following implication holds for **every perfect square** $k$.
+
+```math
+L^2\le k\le L^3/2
+\quad\Longrightarrow\quad
+J_k\le 2^{14kM_k+24k^3}.
+```
+
+The same window condition with 23 replacing 24 is false. The rounding term $49/3$ in the normalized excess is unconditional. The estimate controlling the oscillation around it in §6 assumes both critical lines. **Open in this approach.** Establish the upper bound directly by arithmetic.
+
+**Numerical example.** For $L=6$ the five square starts are $36,49,64,81,100$. The corresponding values of $(\log_2 J_k-14kM_k)/k^3$ round to $23.268,23.249,23.257,23.391,23.338$. This verifies one finite window. [Reproduce the calculation](REPRODUCE.md#field-note-008).

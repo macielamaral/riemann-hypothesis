@@ -46,13 +46,17 @@ def records():
     with Path(__file__).with_name("PROVENANCE.csv").open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     index = {r["id"]: r for r in rows}
-    require(len(index) == len(rows) == 37, "Unexpected or duplicate records")
+    require(len(index) == len(rows) == 39, "Unexpected or duplicate records")
+    publishers = {"004", "008", "008-supplement"}
+    require({k for k, r in index.items() if r["collection"] == "publisher"} == publishers, "Publisher records")
+    for key in publishers:
+        require(index[key]["related_doi"] == "10.65323/gf-lab.2026." + key[:3], f"DOI for {key}")
     mail = {"mail-2026-" + day for day in ("04-07", "04-09", "06-02", "06-17", "09-01")}
     require({k for k, r in index.items() if r["collection"] == "correspondence"} == mail, "Correspondence dates")
     require(index["April-PNG"]["collection"] == "attachment", "April attachment")
     for key, row in index.items():
         require(re.fullmatch("[0-9a-f]{64}", row["sha256"]), f"Digest format for {key}")
-        if key in mail or key in {"004", "April-PNG"}:
+        if key in mail or key in publishers or key == "April-PNG":
             require(not any(row[k] for k in ("source_commit", "author_date", "commit_date")), key)
         else:
             require(re.fullmatch("[0-9a-f]{40}", row["source_commit"]), f"Source ID for {key}")
